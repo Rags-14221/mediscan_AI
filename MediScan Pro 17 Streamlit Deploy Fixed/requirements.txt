@@ -1,0 +1,11 @@
+streamlit>=1.40,<2
+pandas>=2.2,<3
+numpy>=1.26,<3
+plotly>=5.24,<8
+PyMuPDF>=1.24,<2
+Pillow>=10,<13
+pytesseract>=0.3.13
+reportlab>=4,<6
+gTTS>=2.5
+SpeechRecognition>=3.10
+requests>=2.32
