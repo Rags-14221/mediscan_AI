@@ -1,4 +1,4 @@
-"""MediScan AI — Aurora Glass Edition, Pro.
+"""MedicoScan AI — Aurora Glass Edition, Pro.
   reads as 245 (10^3/uL, Normal) instead of 245000 flagged High. A
   bare/raw unit ("/uL", "/µL", "cells/uL", "cells/cumm", "/cumm",
   "mm3", "ul", or no unit) divides by 1000 (1,000,000 for RBC) only
@@ -26,66 +26,6 @@
   doctor pack + PDF, dashboard flagged list, and the analytics page's
   "Other findings" block. No view renders a blank or unknown
   reference for a qualitative finding.
-
-NEW in Pro 5 (2026-12-06):
-- Complete homepage: hero, live stats from the database, quick-action
-  buttons, nine feature cards, "How it works" in three steps, and the
-  latest analysis snapshot (the old Overview content, kept).
-- Registration / login with LOCAL accounts only (no cloud, no email):
-  passwords are hashed with PBKDF2-HMAC-SHA256 (100k iterations, a
-  per-user random salt). Logged-in users see only their own reports,
-  reminders and profile; logged out ("Demo mode", the default) the app
-  behaves exactly as before and all existing data stays visible.
-- Animated 3D anatomy: a new "3D Body" page with a stylised human body
-  built from Three.js primitives only (glass shell, brain, thyroid,
-  heart, lungs, liver, stomach, pancreas, kidneys, spine). Slow
-  auto-rotate, drag to rotate, a pulsing heart; tapping an organ shows
-  what it does plus the related parameters from the latest report. If
-  the Three.js CDN cannot load, a clickable SVG body diagram is shown
-  instead. Below the viewer, one Plotly gauge per numeric parameter.
-- Multilingual explanations: the health summary can now be read in
-  English, Tamil, Hindi or Telugu (summary sentences translated;
-  parameter names, numbers and dates stay as they are). The
-  doctor-sharing questions stay English — they are for a doctor visit.
-
-NEW in Pro 4 (2026-12-06):
-- 36 more numeric tests (63 total): CBC differential in % and absolute
-  10^3/uL forms, red-cell indices, thyroid, cardiac/inflammation,
-  iron/vitamins, electrolytes/minerals, liver, kidney — plus numeric
-  Urine pH and Urine Specific Gravity. Each has a built-in default adult
-  range researched from MedlinePlus / Medscape-StatPearls / Apollo / Lupin.
-- Urine findings are now part of the analysis, not just a side table:
-  6 new word findings (Protein, Blood, Leukocytes, Nitrites, Bilirubin,
-  Urobilinogen) with their own normal values; the "Analysis complete"
-  count, the dashboard "Parameters tracked" / "Flagged for review"
-  metrics, the AI health summary, report comparison (with an Improved /
-  Worsened / Unchanged / Changed trend) and the doctor-sharing pack all
-  include them.
-- Decimal commas are read correctly: "5,6" is 5.6 and "1,25" is 1.25,
-  while "12,500" and "1,45,000" are still thousands grouping.
-- Result values print cleanly (198, not 198.000000) in the app tables,
-  CSV exports and PDFs.
-
-NEW in Pro 3 (2026-12-05):
-- Postprandial Blood Sugar is now detected (27 numeric tests): the value
-  picker no longer mistakes the "(PPBS, 2 hrs)" qualifier for the result,
-  and 140-199 / 200+ get a prediabetes / diabetes-range note.
-- Urine findings: Urine Glucose and Urine Ketone Bodies are shown in a
-  separate "Other findings" table (Present in red), saved with history,
-  and added to the PDF.
-- MediX Voice is multilingual: a "Speak in" selector (Auto-detect,
-  English, Tamil, Hindi, Telugu) — the question is transcribed and
-  answered in the spoken language, and the answer is spoken back in that
-  language. Typed questions still answer in the UI language.
-- Reminders: AM/PM time picker, Repeat (Once / Every day / Every week)
-  and "Alert me" (at the time / 15 / 30 / 60 min before); the .ics now
-  carries a real RRULE + VALARM; the banner shows reminders due NOW
-  (not just due today) with a "Check now" refresh. Honest note kept:
-  in-app reminders work while the app is open; a phone alert needs the
-  .ics imported into Google Calendar / Outlook.
-- Crash fixes: Tesseract errors now show a clear message instead of a
-  TypeError; a broken history database no longer kills the whole app;
-  pinned requirements; run_web.bat for one-click Windows launch.
 """
 import json
 import os
@@ -386,7 +326,7 @@ if not st.session_state.get("current_user"):
     st.stop()
 
 with st.sidebar:
-    st.markdown("## 🧬 MediScan AI")
+    st.markdown("## 🧬 MedicoScan AI")
     st.markdown('<span class="pulse-dot"></span><span style="color:#82f3df;font-size:.8rem">SYSTEM ONLINE</span>', unsafe_allow_html=True)
     st.selectbox(t("language", LANG), list(LANGUAGES),
                  index=list(LANGUAGES).index(st.session_state["lang_select"]),
