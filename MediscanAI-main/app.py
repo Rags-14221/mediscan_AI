@@ -115,7 +115,7 @@ def _uid():
 
 def _ask_medix(text, lang):
     """One MediX turn (typed or transcribed voice): route through the
-    Pro 7 agent, show the action taken, and remember the reply so
+    Pro  agent, show the action taken, and remember the reply so
     Dr. MediX can speak it. Returns the agent result dict."""
     with st.spinner("MediX is working…"):
         result = agent_reply(
@@ -188,7 +188,7 @@ h1 { color:#f5fbff; }
 .hero h1 {font-size:clamp(2rem,4vw,3rem);margin:0;color:#fff;position:relative;z-index:1}
 .hero p {color:#c4f7f1;margin:.45rem 0 0;position:relative;z-index:1}
 .hero .eyebrow {color:#7ef8df;text-transform:uppercase;letter-spacing:2.5px;font-size:.72rem;font-weight:700}
-/* Pro 7: the small Dr. MediX on the hero (wide screens only, so the
+/* Pro : the small Dr. MediX on the hero (wide screens only, so the
    headline never collides with him on a narrow window). */
 .hero-doctor { display:none; }
 @media(min-width:1000px){
@@ -251,7 +251,7 @@ def _render_hero():
     st.markdown(f"""
 <div class="hero">
   <div class="eyebrow">INTELLIGENT HEALTH REPORT WORKSPACE</div>
-  <h1>🧬 MediScan AI</h1>
+  <h1>🧬 MedicoScan AI</h1>
   <p>Understand laboratory reports through document intelligence, visual analytics and your MediX assistant.</p>
   <div class="hero-doctor">{_hero_doctor}</div>
 </div>
